@@ -54,7 +54,7 @@ Word.propTypes = {
   children: PropTypes.node.isRequired
 };
 
-function Hello() {
+export function Hello() {
   return (
     <p className={cn(styles.forStatement, hx.hello)}>
       For teams that need a fancy Figma <Word picture="figma" after=", ">screen</Word> the <Word picture="prototype" after=" ">prototype</Word> &amp;
@@ -116,16 +116,18 @@ Rows.propTypes = {
 
 // Every project with a page, then every unfinished entry that has been written
 // up (those open as a row on /projects).
-function projectCards() {
+// A card without its own screenshot in copy.js falls back to the project's
+// poster (projects.js), so nothing shows as an empty hatch if a picture exists.
+export function projectCards() {
   return [
-    ...PROJECTS.map(({ id, name }) => ({ id, name, to: `/projects/${id}` })),
+    ...PROJECTS.map(({ id, name, poster }) => ({ id, name, to: `/projects/${id}`, poster })),
     ...UNFINISHED
       .filter((entry) => !entry.disabled && (entry.entry || entry.summary))
       .map(({ id, name }) => ({ id, name, to: `/projects#unfinished-${id}` }))
   ];
 }
 
-function ProjectCards() {
+export function ProjectCards({ children }) {
   const { title, caption, screenshots } = HIRING.projects;
   return (
     // Named with its caption too: the resume above has its own "Projects".
@@ -135,11 +137,11 @@ function ProjectCards() {
         <span className={hx.blockCaption} id="hiring-projects-caption">{caption}</span>
       </div>
       <ul className={hx.projects}>
-        {projectCards().map(({ id, name, to }) => (
+        {projectCards().map(({ id, name, to, poster }) => (
           <li key={id}>
             <Link className={hx.project} to={to}>
-              {screenshots[id]
-                ? <img className={hx.projectShot} src={screenshots[id]} alt="" loading="lazy" decoding="async" />
+              {screenshots[id] || poster
+                ? <img className={hx.projectShot} src={screenshots[id] || poster} alt="" loading="lazy" decoding="async" />
                 : <span className={cn(hx.projectShot, hx.projectShotEmpty)} aria-hidden="true" />}
               <span className={hx.projectPill}>
                 {name}
@@ -149,9 +151,14 @@ function ProjectCards() {
           </li>
         ))}
       </ul>
+      {children}
     </section>
   );
 }
+
+ProjectCards.propTypes = {
+  children: PropTypes.node
+};
 
 // What only Motheo can add, listed once at the bottom (development only).
 function Missing() {
@@ -159,7 +166,7 @@ function Missing() {
   const missing = [
     !(documents.resume.pdf && documents.letter.pdf) && 'the resume and letter PDFs (the Download button appears)',
     !(online.linkedin.avatar && online.github.avatar) && 'your two profile pictures',
-    projectCards().some(({ id }) => !projects.screenshots[id]) && 'a screenshot per project'
+    projectCards().some(({ id, poster }) => !(projects.screenshots[id] || poster)) && 'a screenshot per project'
   ].filter(Boolean);
 
   if (missing.length === 0) return null;
@@ -205,7 +212,7 @@ function HiringManagerSheet() {
           <Scenarios scenarios={proof.scenarios} />
         </SheetBox>
         <SheetBox {...boxProps('working', workingWithMe)}>
-          <Rows rows={workingWithMe.rows} />
+          <Rows rows={[...workingWithMe.rows, { label: HIRING.onAi.title, text: HIRING.onAi.text }]} />
         </SheetBox>
         <SheetBox {...boxProps('learning', stillLearning)}>
           <Rows rows={stillLearning.rows} />

@@ -543,3 +543,22 @@ $shuffle-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     transition: none;
   }
 }
+
+// --- On the dark page (ForHiring on the home page) ---------------------------------
+
+.onDark .paper {
+  // Documents keep their ink, whatever the page around them.
+  color: #2b2b2b;
+}
+
+.onDark {
+  .forStatement {
+    color: #f2f2f4;
+  }
+
+  .draftTag,
+  .todoNote {
+    border-color: #77767e;
+    color: #a3a3ab;
+  }
+}

@@ -1,0 +1,170 @@
+@use "../utils" as *;
+
+// The project showcase under the hero. Desktop and tablet: name + arrow, then a
+// strip of mixed-size tiles. Phone: one big picture per project, name under it.
+// Look only: no transitions or animation here yet.
+
+$ink: #f2f2f4;   // the page's text colour (common.css --text)
+$muted: #a3a3ab; // common.css --text-muted
+$font: "Outfit", "Segoe UI", sans-serif;
+
+.root {
+  // Placeholder blocks for tiles without a picture yet. Muted so they sit on
+  // the #1d1d22 page without shouting; swap for real pictures as you get them.
+  --showcase-tone-1: #34405a; // slate blue
+  --showcase-tone-2: #5a4034; // clay
+  --showcase-tone-3: #3a5446; // sage
+  --showcase-tone-4: #5c5236; // ochre
+  --showcase-tone-5: #4a3a5a; // plum
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: clamp(64px, 10vw, 128px) 5.5%;
+  color: $ink;
+  font-family: $font;
+  scroll-margin-top: 24px;
+}
+
+.content {
+  display: grid;
+  gap: clamp(64px, 9vw, 120px);
+  width: min(1280px, 100%);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// --- One project -------------------------------------------------------------
+
+.project {
+  display: grid;
+  gap: clamp(20px, 2.6vw, 36px);
+}
+
+// The name and the arrow on one line: the whole line is the link.
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 6px;
+  }
+}
+
+.name {
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.arrow {
+  flex: none;
+  width: clamp(48px, 5.5vw, 80px);
+  height: auto;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  // Sits a little in from the right edge, as in the sketch.
+  margin-right: clamp(0px, 4vw, 64px);
+}
+
+// --- The strip (desktop and tablet) ------------------------------------------
+
+// Tiles share the width by their `grow` and keep their own shape, so the
+// heights come out uneven, top-aligned like the sketch.
+.strip {
+  display: flex !important;
+  align-items: flex-start;
+  gap: clamp(12px, 1.8vw, 28px);
+}
+
+.stripItem {
+  flex: var(--grow) 1 0;
+  min-width: 0;
+}
+
+.tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 6%);
+}
+
+.tileEmpty {
+  background: var(--tone);
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// A note on a coloured block ("Mobile view"), like the labels in the sketch.
+.tileLabel {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  color: rgb(255 255 255 / 72%);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+// --- The cover (phone only) --------------------------------------------------
+
+.cover {
+  display: none;
+}
+
+.coverTile {
+  aspect-ratio: 4 / 3;
+}
+
+@include sm {
+  .content {
+    gap: 48px;
+  }
+
+  .project {
+    gap: 16px;
+  }
+
+  .cover {
+    display: block;
+  }
+
+  .strip {
+    display: none !important;
+  }
+
+  .name {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  // The small arrow at the end of the name line.
+  .arrow {
+    width: 32px;
+    margin-right: 0;
+    stroke-width: 2.5;
+  }
+}

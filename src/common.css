@@ -1,6 +1,6 @@
 /* Site-wide dark theme. Change the page colours here and everything follows. */
 :root {
-    --bg: #16161a;          /* page background: dark, deliberately not pure black */
+    --bg: #1d1d22;          /* page background: the Living Histories dark (was #16161a) */
     --text: #f2f2f4;        /* default text on the page background */
     --text-muted: #a3a3ab;  /* secondary text */
     color-scheme: dark;     /* dark scrollbars and form controls */

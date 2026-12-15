@@ -56,7 +56,12 @@ export const HIRING = {
   // set its path here: a Download button appears for the page on top.
   documents: {
     title: 'Resume and open letter',
-    resume: { label: 'Resume', pdf: '' },
+    resume: { label: 'Resume', pdf: '/assets/HowIllDeliver/motheo-moleko-resume.pdf' },
+    // `more`: small links under the pile on the home page (ForHiring).
+    more: [
+      { label: 'Full résumé (2 pages)', href: '/assets/HowIllDeliver/motheo-moleko-resume-full-2026.pdf' },
+      { label: 'Projects (PDF)', href: '/assets/HowIllDeliver/motheo-moleko-projects-2026.pdf' }
+    ],
     letter: { label: 'Open letter', pdf: '' },
     backToPile: 'Back to the pile'
   },
@@ -92,7 +97,7 @@ export const HIRING = {
       href: 'https://www.linkedin.com/in/motheo-m-moleko/',
       cta: 'View Profile',
       notes: ['Open to Work', 'Skills'],
-      avatar: '',
+      avatar: '/assets/HowIllDeliver/avatar_linkedin.png',
       initials: 'MM'
     },
     github: {
@@ -105,7 +110,7 @@ export const HIRING = {
         { value: '19', label: 'public repos' },
         { value: '33', label: 'private repos' }
       ],
-      avatar: '',
+      avatar: '/assets/HowIllDeliver/avatar_github.png',
       initials: 'KM'
     }
   },
@@ -215,12 +220,22 @@ export const HIRING = {
         label: 'From a lead',
         draft: true,
         text: 'Room to explore, and open communication: sharing and comparing each other’s work, with suggestions going both ways. I’ve mostly been the one leading, and I’ve never had a design lead of my own. I’d like one: a senior designer who still loves the craft and will tell me where my work falls short.'
-      },
-      {
-        label: 'On AI',
-        text: 'I research and design everything myself. In development I use AI on components I’ve written and directed.'
       }
     ]
+  },
+
+  // Its own statement on the home page (ForHiring), and the last row of
+  // "Working with me" in the sheet. Your words, from the Freelance sheet.
+  onAi: {
+    title: 'On AI',
+    text: 'I research and design everything myself. In development I use AI on components I’ve written and directed.'
+  },
+
+  // Languages and tools on the home page. The rows come from the résumé
+  // (Resume/resumeData.js, `skills`), so the two never disagree.
+  tools: {
+    title: 'Languages & tools',
+    caption: 'Straight from my résumé'
   },
 
   stillLearning: {
@@ -245,6 +260,7 @@ export const HIRING = {
   projects: {
     title: 'Projects',
     caption: 'Overview, repos, images',
+    seeAll: 'See all projects, and the unfinished ones',
     screenshots: {
       'photos-by-alex': '',
       'hamilton-creative-group': '',

@@ -6,7 +6,8 @@ import DotGrid from 'components/DotGrid';
 import ProjectStages from 'components/ProjectStages';
 import homeProject from 'components/ProjectStages/projectStages';
 import HowIllDeliver from 'components/HowIllDeliver';
-import ProjectsList from 'components/ProjectsList';
+import ProjectShowcase from 'components/ProjectShowcase';
+import ForHiring from 'components/ForHiring';
 import AboutMotheo from 'components/AboutMotheo';
 import ContactSection from 'components/ContactSection';
 import HOME_ASSETS from './heroAssets';
@@ -234,10 +235,13 @@ function Home(props) {
           </section>
         </div>
       </div>
-      <AboutMotheo />
       <ProjectStages project={homeProject} />
+      <ProjectShowcase />
+      <ForHiring />
+      
+      <AboutMotheo />
+      {/* Still here until the freelance material moves to its own site. */}
       <HowIllDeliver />
-      <ProjectsList />
       <ContactSection />
     </>
   );

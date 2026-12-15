@@ -506,3 +506,44 @@ button.boxHead {
     transition: none;
   }
 }
+
+// --- On the dark page (ForHiring on the home page) ---------------------------------
+// The containers as dark rows: a step lighter than the page, lighter again when open.
+
+.onDark {
+  .box {
+    background: rgb(255 255 255 / 4%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 8%);
+    color: #f2f2f4;
+
+    &:not(.open):hover {
+      background: rgb(255 255 255 / 7%);
+    }
+  }
+
+  .box.open {
+    background: #26262c;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 10%),
+      0 18px 40px -22px rgb(0 0 0 / 70%);
+  }
+
+  .boxTeaser {
+    color: #a3a3ab;
+  }
+
+  .boxToggle::before,
+  .boxToggle::after {
+    background: #f2f2f4;
+  }
+
+  button.boxHead {
+    &:focus-visible {
+      outline-color: #f2f2f4;
+    }
+
+    &:hover .boxToggle {
+      background: rgb(255 255 255 / 10%);
+    }
+  }
+}

@@ -1,0 +1,148 @@
+// The hiring-manager content on the home page, straight on the dark page (no
+// paper behind it). hiringSheet.module.scss (.sheet) does the layout, and the
+// .onDark rules in the three sheet stylesheets turn its colours light; this
+// file only sets the column and the few new pieces (tools, links, On AI).
+
+$ink: #f2f2f4;   // the page's text colour (common.css --text)
+$muted: #a3a3ab; // common.css --text-muted
+$rule: rgb(255 255 255 / 9%);
+$font: "Outfit", "Segoe UI", sans-serif;
+
+.root {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: clamp(48px, 8vw, 96px) 16px;
+  scroll-margin-top: 24px;
+}
+
+.content {
+  width: min(880px, 100%);
+}
+
+// --- Opening: a small label, then the hello sentence --------------------------
+
+.opening {
+  display: grid;
+}
+
+.eyebrow {
+  margin: 0;
+  color: $muted;
+  font-family: $font;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// The hello sentence's own margins are sized for the sliding sheet; here it
+// sits close under its label.
+.opening > p {
+  margin: 16px 0 0 !important;
+}
+
+// --- Small text links ("See all projects", the extra PDFs) ---------------------
+
+.more {
+  color: $ink;
+  font-family: $font;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 35%);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 3px;
+  }
+}
+
+.documents {
+  display: grid;
+  gap: 8px;
+}
+
+.moreLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
+
+// --- Languages & tools: label on the left, chips on the right ------------------
+
+.tools {
+  display: grid;
+  margin: 0;
+}
+
+.toolRow {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 14px 0;
+  border-top: 1px solid $rule;
+  font-family: $font;
+
+  &:first-child {
+    border-top: 0;
+  }
+
+  dt {
+    padding-top: 5px;
+    color: $ink;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1px solid $rule;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 5%);
+  color: $ink;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+// --- On AI ---------------------------------------------------------------------
+
+.statement {
+  max-width: 34em;
+  margin: 0;
+  color: $ink;
+  font-family: $font;
+  font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+  .toolRow {
+    grid-template-columns: 1fr;
+  }
+
+  .toolRow dt {
+    padding-top: 0;
+  }
+}
