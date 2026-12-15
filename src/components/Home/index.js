@@ -234,10 +234,10 @@ function Home(props) {
           </section>
         </div>
       </div>
-      <AboutMotheo />
       <ProjectStages project={homeProject} />
-      <HowIllDeliver />
       <ProjectsList />
+      <HowIllDeliver />
+      <AboutMotheo />
       <ContactSection />
     </>
   );
