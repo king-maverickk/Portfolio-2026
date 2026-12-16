@@ -1,0 +1,471 @@
+// The About section. Positions and timing are in motion.js; this file is the
+// look: the page colour behind, the white card, the chips and the type.
+
+$card: #fff;
+$ink: #111114;
+$grey: #8a8a93;
+$bold: #3e3e46;
+$blue: #2864e8;
+$soft: #c9c9d1;
+$quiet: #8e8e98;
+$font: "Outfit", "Segoe UI", sans-serif;
+
+// --- The moving version -------------------------------------------------------
+
+.root {
+  position: relative;
+  // One step of scroll per chapter, plus one screen for the pinned stage.
+  // The height is the scroll track only; the padding adds room around it.
+  box-sizing: content-box;
+  height: calc(var(--steps) * var(--step-vh) * 1vh + 100vh);
+  // Breathing room above and below, like ProjectsList. No side padding: it
+  // would cut off the drifting photos at the edges of the screen.
+  padding: 30vh 0;
+  // No backdrop of its own: the page colour shows through.
+  background: transparent;
+  font-family: $font;
+  color: #f2f2f4;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 45% at 50% 50%, rgb(255 255 255 / 5%) 0%, rgb(0 0 0 / 0%) 75%);
+  pointer-events: none;
+}
+
+// The fixed-size board, scaled to fit the screen from its centre.
+.board {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 50%;
+}
+
+.label {
+  position: absolute;
+  top: 44px;
+  left: 56px;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 16px;
+  color: $quiet;
+
+  .phone & {
+    top: 34px;
+    left: 20px;
+    font-size: 13px;
+  }
+}
+
+.labelName {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #f2f2f4;
+
+  .phone & {
+    font-size: 20px;
+  }
+}
+
+// --- Your name ---
+
+.name {
+  position: absolute;
+  top: 360px;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  text-align: center;
+  pointer-events: none;
+
+  .phone & {
+    top: 330px;
+  }
+}
+
+.nameTitle {
+  font-size: 128px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+
+  .phone & {
+    font-size: 64px;
+    line-height: 0.95;
+    padding: 0 20px;
+  }
+}
+
+.nameSub {
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: 300;
+  color: $soft;
+
+  .phone & {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+}
+
+.end {
+  position: absolute;
+  top: 600px;
+  left: 0;
+  right: 0;
+  z-index: 420;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  .phone & {
+    top: 560px;
+  }
+}
+
+.endLinks {
+  display: flex;
+  gap: 10px;
+}
+
+.endLink {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: $blue;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+
+  &:hover {
+    background: #3d76f0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  & + & {
+    background: rgb(255 255 255 / 10%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
+
+    &:hover {
+      background: rgb(255 255 255 / 18%);
+    }
+  }
+}
+
+.endHint,
+.hint {
+  font-size: 14px;
+  color: $quiet;
+
+  .phone & {
+    font-size: 13px;
+  }
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  z-index: 400;
+  text-align: center;
+  pointer-events: none;
+}
+
+// --- Pictures ---
+
+.float {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.picture {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #111114;
+  box-shadow: 0 60px 120px rgb(0 0 0 / 85%);
+
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// An icon or cut-out: no box behind it.
+.bare {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.drift {
+  animation: drift 10s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: var(--r);
+  }
+
+  50% {
+    translate: 8px -16px;
+    rotate: calc(var(--r) + 2deg);
+  }
+}
+
+// --- The card ---
+
+.cardGroup,
+.cardText {
+  position: absolute;
+}
+
+.cardFace {
+  position: absolute;
+  inset: 0;
+  background: $card;
+  transform-origin: 50% 0;
+  box-shadow: 0 60px 140px rgb(0 0 0 / 90%), 0 0 80px rgb(255 255 255 / 6%);
+}
+
+.chips {
+  position: absolute;
+  top: 30px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .phone & {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    gap: 6px;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgb(20 20 24);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  .phone & {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+.chipLead {
+  color: #8fb0ff;
+}
+
+.text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .phone & {
+    gap: 10px;
+  }
+}
+
+.title {
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: $ink;
+
+  .phone & {
+    font-size: 30px;
+  }
+}
+
+.body {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: $grey;
+  // Room for the inline pictures (InlineImg).
+  --inline-img-size: 1.4;
+  --inline-img-radius: 0.35em;
+
+  b {
+    font-weight: 500;
+    color: $bold;
+  }
+
+  .phone & {
+    font-size: 15px;
+  }
+}
+
+.cardLink {
+  display: inline-block;
+  margin-top: 12px;
+  color: $blue;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .phone & {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+}
+
+// Invisible buttons over the small cards at the end.
+.homeButton {
+  position: absolute;
+  z-index: 450;
+  border-radius: 14px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    animation: none;
+  }
+}
+
+// --- The still version (reduced motion) ---------------------------------------------
+
+.still {
+  padding: 96px clamp(16px, 5.5vw, 80px);
+  font-family: $font;
+  color: #f2f2f4;
+}
+
+.stillLabel {
+  color: $quiet;
+  font-size: 16px;
+}
+
+.stillName {
+  margin-top: 8px;
+  font-size: clamp(48px, 9vw, 128px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.stillSub {
+  margin-top: 16px;
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 300;
+  color: $soft;
+}
+
+.stillCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.stillCard {
+  overflow: hidden;
+  border-radius: 28px;
+  background: $card;
+}
+
+.stillPhoto {
+  position: relative;
+  aspect-ratio: 16 / 10;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .chips {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+}
+
+.stillText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px 26px;
+
+  .title {
+    font-size: 30px;
+  }
+
+  .body {
+    font-size: 16px;
+  }
+}
+
+.stillLinks {
+  display: flex;
+  gap: 10px;
+  margin-top: 40px;
+}

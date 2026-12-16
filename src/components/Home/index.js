@@ -7,7 +7,7 @@ import ProjectStages from 'components/ProjectStages';
 import homeProject from 'components/ProjectStages/projectStages';
 import HowIllDeliver from 'components/HowIllDeliver';
 import ProjectsList from 'components/ProjectsList';
-import AboutMotheo from 'components/AboutMotheo';
+import AboutChapters from 'components/AboutChapters';
 import ContactSection from 'components/ContactSection';
 import HOME_ASSETS from './heroAssets';
 import useHeroActivity from './useHeroActivity';
@@ -237,7 +237,7 @@ function Home(props) {
       <ProjectStages project={homeProject} />
       <ProjectsList />
       <HowIllDeliver />
-      <AboutMotheo />
+      <AboutChapters />
       <ContactSection />
     </>
   );
